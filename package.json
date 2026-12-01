@@ -1,0 +1,25 @@
+{
+  "name": "sanchit-interceptor",
+  "version": "1.0.0",
+  "description": "In-browser web security workbench & HTTP proxy Chrome extension built on Manifest V3 and CDP.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "validate": "node test/validate-extension.js",
+    "check": "npm run validate && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanchit0160/sanchit-interceptor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sanchit0160/sanchit-interceptor/issues"
+  },
+  "homepage": "https://github.com/sanchit0160/sanchit-interceptor#readme",
+  "author": "Sanchit",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

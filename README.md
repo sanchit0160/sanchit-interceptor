@@ -1,88 +1,83 @@
 # Sanchit Interceptor — Web Security Workbench & HTTP Proxy
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
+[![CI](https://github.com/sanchit0160/sanchit-interceptor/actions/workflows/ci.yml/badge.svg)](https://github.com/sanchit0160/sanchit-interceptor/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-orange.svg)](manifest.json)
-[![Author](https://img.shields.io/badge/author-Sanchit-blue.svg)](#author--copyright)
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-blue.svg)](manifest.json)
 
-> **Sanchit Interceptor** is a browser-based web security workbench and HTTP proxy extension built on Chrome Manifest V3 and Chrome DevTools Protocol (`CDP`). It brings the core toolset of desktop security suites (Burp Suite Pro) directly inside Chromium browsers with native **`.sanchit`** project storage and bi-directional **`.burp` / `.xml`** import & export compatibility.
+> **Sanchit Interceptor** is an in-browser web security workbench and HTTP proxy extension built on Chrome Manifest V3 and the Chrome DevTools Protocol (`CDP`). It brings request inspection, live interception, a cross-origin Repeater, Decoder/JWT analysis, Target scope filtering, and an LCS Comparer directly into Chromium browsers—with native **`.sanchit`** project files, **`.burp` / `.xml`** Burp Suite portability, and **HAR 1.2** support.
 
 ---
 
 ## ⚡ Key Highlights
 
-* **100% In-Browser Execution**: Runs directly inside Chrome, Brave, and Edge using `chrome.debugger` — no local proxy certificates, CA trust installations, or desktop Java runtimes required.
-* **Native `.sanchit` Project Container**: Full workspace serialization with Gzip compression, CRC32 verification, captured traffic, user notes, Repeater tabs, site maps, and scope definitions.
-* **Burp Suite XML Bi-Directional Portability**: Seamlessly drag & drop desktop Burp Suite exports (`.burp` / `.xml`) with automatic Base64 payload decoding, and export captured sessions back to Burp Suite XML format.
-* **CORS-Bypassing Repeater**: Issue custom HTTP requests across any origin via background service worker privilege (`<all_urls>`).
-* **LCS Comparer Suite**: Diff HTTP requests, responses, and arbitrary strings word-by-word, line-by-line, and byte-by-byte with synchronized dual-pane scrolling and difference jumping (`F7`).
-* **Dedicated Raw HTTP Streams**: Separate inspection of unadulterated Raw Request and Raw Response wire formats with one-click copy.
-* **Deep Decoder & JWT Inspector**: Multi-tier encoding/decoding chains (URL, Base64, Hex, HTML), hash generators (MD5, SHA-1, SHA-256, SHA-512), and live JWT claims with expiration detection.
+* **100% In-Browser Execution**: Runs directly inside Chromium browsers (Chrome, Brave, Edge) using `chrome.debugger`—no external proxy daemon, local CA certificate installation, or Java runtime required.
+* **Native `.sanchit` Project Container**: Saves and restores captured HTTP exchanges, headers, bodies, cookies, timings, user notes, highlights, Repeater tabs, and scope rules in a structured JSON container (`SANCHIT_BURP_PROJECT_V1`).
+* **Burp Suite XML Bi-Directional Portability**: Drag and drop Burp Suite exports (`.burp` / `.xml`) with automatic Base64 payload decoding, and export captured sessions back to Burp Suite XML format.
+* **Cross-Origin Repeater**: Issue modified HTTP requests across origins from the background service worker (`<all_urls>`).
+* **LCS Comparer Suite**: Diff HTTP requests, responses, or arbitrary payloads by words, lines, or 16-byte hex dumps with synchronized side-by-side scrolling, unified view, and difference navigation (`F7`).
+* **Dedicated Raw HTTP Streams**: Inspect raw HTTP request and response wire text alongside structured header, body, cookie, timing, hex, and sandboxed HTML preview tabs.
+* **Decoder & JWT Inspector**: Encode/decode URL, Base64, Hex, and HTML entities, compute hashes (MD5, SHA-1, SHA-256), auto-detect formats, and inspect JWT headers, payload claims, and expiration timestamps.
 
 ---
 
 ## 🧰 The Toolset
 
 ### 1. ⚡ Proxy & Traffic History
-* **Live HTTP History**: Real-time traffic monitor indexing sequence numbers, methods, URLs, status codes, hosts, MIME groups, sizes, and duration.
-* **Deep Search Engine**: Full-text regex search scanning URLs, hosts, paths, status codes, user notes, headers, AND **request & response payload bodies**.
+* **Live HTTP History**: Real-time traffic capture via CDP indexing sequence numbers, timestamps, HTTP methods, status codes, hosts, paths, MIME groups, response sizes, and durations.
+* **Deep Search & Filters**: Case-insensitive full-text search across URLs, hosts, paths, methods, MIME groups, status codes, user notes, headers, and request/response bodies, plus filters for method, status class (`2xx`–`5xx`), MIME group, host, and scope.
 * **Segmented Inspector Bar**:
-  * **REQ Group**: `Headers` (Key-Value table) | `Body` (formatted) | `Raw` (Raw HTTP request wire stream).
-  * **RES Group**: `Headers` (Key-Value table) | `Body` (formatted) | `Raw` (Raw HTTP response wire stream).
-  * **Analysis Group**: `Cookies` (Request & Set-Cookie breakdown) | `Timing` (DNS, SSL, Connect, Wait, Receive waterfall).
-  * **Viewers Group**: `Hex` (16-byte hex dump) | `Preview` (Sandboxed HTML browser render).
-* **Live WebSocket Monitor**: Real-time interception and logging of inbound and outbound WebSocket frames (`Network.webSocket*`).
-* **Binary Preservation**: Preserves binary bodies (images, media, PDFs, binary APIs) via safe Base64 storage.
+  * **REQ Group**: `Headers` (Key-Value table) | `Body` (formatted) | `Raw` (Raw HTTP request wire format).
+  * **RES Group**: `Headers` (Key-Value table) | `Body` (formatted) | `Raw` (Raw HTTP response wire format).
+  * **Analysis Group**: `Cookies` (Request & `Set-Cookie` breakdown) | `Timing` (Blocked, DNS, Connect, SSL, Send, Wait, Receive breakdown).
+  * **Viewers Group**: `Hex` (16-byte hex dump, first 16 KB) | `Preview` (Sandboxed `iframe` HTML render).
+* **Live WebSocket Monitor**: Real-time capture and inspection of inbound and outbound WebSocket frames (`Network.webSocket*`).
+* **Binary Preservation**: Preserves non-text response bodies via Base64 encoding (up to 5 MB per response).
 
-### 2. 🛑 Intercept (Live Request & Response Tampering)
-* **Real-Time Pausing**: Pauses live in-flight requests before transmission using CDP `Fetch.enable`.
-* **Tamper & Forward**: Modify target URL, HTTP method, request headers, and payload body on the fly before forwarding.
-* **Drop Request**: Drop malicious or unwanted transmissions to simulate network failure or test client handling.
-* **Intercept Toggle**: Instant global intercept switch with live pulse indicator.
+### 2. 🛑 Intercept (Live Request Tampering)
+* **Real-Time Pausing**: Pauses in-flight tab requests before transmission using CDP `Fetch.enable`.
+* **Tamper & Forward**: Edit the target URL, HTTP method, request headers, and request body in raw HTTP format before forwarding.
+* **Drop Request**: Abort paused requests (`Fetch.failRequest`) to test client-side error handling.
+* **Queue Management**: Global intercept switch in the top bar with a live queued request counter.
 
 ### 3. 🔄 Repeater
-* **Tabbed Crafter**: Create, rename, duplicate, and manage multiple request tabs.
-* **1-Click Send**: Dispatch custom requests straight from History, Site Map, or Comparer (`Ctrl+R`).
-* **CORS-Bypass Engine**: Extension-level background dispatch bypassing Same-Origin Policy (`SOP`) restrictions.
-* **Response Inspector**: View response status codes, timing metrics, size, formatted JSON, raw headers, and sandboxed HTML rendering.
-* **Comparer Connectors**: Dedicated `⚖️ Compare Req` and `⚖️ Compare Res` buttons to send Repeater payloads directly to Comparer.
+* **Tabbed Crafter**: Create, rename, and manage multiple persisted request tabs in IndexedDB.
+* **1-Click Send**: Send selected requests directly from History (`Ctrl+R` or right-click context menu).
+* **Background Execution**: Dispatches requests via the background service worker (`redirect: 'manual'`).
+* **Response Inspector**: Switch between `Pretty`, `Raw`, `Headers`, and sandboxed `Render` response views.
+* **Comparer Connectors**: Use `⚖️ Compare Req` and `⚖️ Compare Res` to load Repeater payloads directly into Comparer.
 
 ### 4. 🔤 Decoder & JWT Inspector
-* **Multi-Transformations**: URL encode/decode, Base64 encode/decode, Hex encode/decode, HTML entity encode/decode.
-* **JWT Analyzer**: Live parsing of Header & Payload claims with color-coded expiration validation banner (`valid` vs `expired`).
-* **Cryptographic Hashes**: Pure JavaScript calculation of MD5, SHA-1, SHA-256, and SHA-512.
-* **Smart Format Detector**: Auto-identifies JWT, Base64, Hex, URL, and JSON formats as you type.
+* **Transformations**: URL encode/decode, Base64 encode/decode (UTF-8 safe), Hex encode/decode, and HTML entity encode/decode.
+* **Cryptographic Hashes**: UI actions for MD5 (pure JS), SHA-1, and SHA-256 (Web Crypto API; `core/crypto-utils.js` `computeHash` also supports SHA-384 and SHA-512).
+* **Smart Format Detector**: Auto-detects JWT, Base64, Hex, URL-encoded, and HTML-entity inputs as you type.
+* **JWT Analyzer**: Decodes JWT header and payload claims with a `valid` / `expired` banner based on `exp`.
 
 ### 5. 🎯 Target & Site Map
-* **Hierarchical Tree**: Automatically organizes discovered hosts, directory trees, endpoints, and query parameters.
-* **Target Scope Engine**: Configure target scope using domain wildcards (e.g. `*.target.com`) or full regex rules.
-* **In-Scope Filter**: 1-click toggle to eliminate third-party tracking, analytics, and CDNs from the history view.
+* **Host Site Map**: Groups captured traffic by host with an endpoint overview panel.
+* **Target Scope Rules**: Filter HTTP history to in-scope targets using wildcard subdomains (e.g. `*.example.com`) or host/URL substring rules.
 
 ### 6. ⚖️ Comparer (Diff Engine)
-* **Word-Level Diffing**: Tokenizes lines using Longest Common Subsequence (`LCS`) to highlight exact parameter and token differences (CSRF tokens, session IDs, response lengths).
 * **Compare Modes**:
-  * **Compare Words**: Highlights changed tokens within modified lines.
+  * **Compare Words**: Inline token-level diff highlighting within modified lines using Longest Common Subsequence (`LCS`).
   * **Compare Lines**: Line-by-line diffing.
-  * **Compare Bytes**: Converts inputs to 16-byte hex dumps and highlights byte-level modifications.
-* **Synchronized Dual-Pane Scrolling**: Side-by-side split view locking vertical & horizontal scroll positions with gap alignment.
-* **Unified Diff View**: Inline Git-style diff view.
-* **Difference Navigation**: Jump through differences with `▲ Prev Diff` / `▼ Next Diff` or keyboard shortcuts (`F7` / `Shift+F7`).
-* **History Slot Loaders**: Dropdown selectors to load full exchanges, requests only, responses only, or payload bodies into Slot A or Slot B.
+  * **Compare Bytes**: Converts inputs to 16-byte hex dump lines and diffs them byte-by-byte.
+* **Views & Options**: Synchronized side-by-side scrolling, inline unified diff view, `Ignore Whitespace`, `Ignore Case`, and `Swap A ⇄ B`.
+* **Difference Navigation**: Jump across changes with `▲ Prev Diff` / `▼ Next Diff` or `F7` / `Shift+F7`.
+* **History Slot Loaders**: Load `Full`, `Req`, `Res`, or `Body` from any captured item into Source A or Source B.
 
 ---
 
-## 💾 Project Formats: `.sanchit` & `.burp`
+## 💾 Supported Project & Capture Formats
 
-### Native `.sanchit` Project Container
-* **Specification**: Bundles project metadata, request/response history, headers, bodies, cookies, timing, user notes, active Repeater tabs, site map, and scope rules under magic signature `SANCHIT_BURP_PROJECT_V1`.
-* **Save**: Click **Save .sanchit** in the topbar or press `Ctrl+S`.
-* **Load**: Click **Load File** or press `Ctrl+O`.
+* **`.sanchit` Project Container**: Structured JSON project file (`SANCHIT_BURP_PROJECT_V1`) containing summary statistics, requests, responses, notes, highlights, Repeater tabs, and scope rules. Save via **Save .sanchit** (`Ctrl+S`) and load via **Load File** (`Ctrl+O`).
+* **`.burp` / `.xml` (Burp Suite XML)**: Drag and drop Burp Suite item exports with Base64 payload decoding, or export captured traffic via **Export ▾ -> Export Burp XML (.burp)**.
+* **`.har` (HAR 1.2) & `.json`**: Import and export standard HAR 1.2 archives and raw JSON request arrays.
 
-### Burp Suite `.burp` / `.xml` Compatibility
-* **Import**: Drag and drop any Burp Suite XML export (often saved as `.burp` or `.xml`). Decodes Base64 request/response tags and reconstructs full HTTP exchanges.
-* **Export**: Click **Export ▾ -> Export Burp XML (.burp)** to export captured browser traffic back into Burp Suite!
-
-### HAR 1.2 & JSON Support
-* Fully compatible with standard `.har` (HTTP Archive 1.2) files and JSON captures.
+### Try with Included Samples
+Two sanitized sample fixtures are included in [`samples/`](samples/) so you can explore the workbench immediately without attaching to a live tab:
+* [`samples/sample-project.sanchit`](samples/sample-project.sanchit) — Sample `.sanchit` workspace with captured API exchanges, JWT responses, scope rules, and Repeater tabs.
+* [`samples/burp-export-sample.burp`](samples/burp-export-sample.burp) — Sample Burp Suite XML export with Base64-encoded request/response payloads.
 
 ---
 
@@ -91,49 +86,106 @@
 | Shortcut | Action |
 | :--- | :--- |
 | `Ctrl+R` / `Cmd+R` | Send selected request to Repeater |
-| `Ctrl+S` / `Cmd+S` | Save complete session as `.sanchit` project |
+| `Ctrl+S` / `Cmd+S` | Save current session as `.sanchit` project |
 | `Ctrl+O` / `Cmd+O` | Open Load File modal |
 | `Ctrl+F` / `Cmd+F` | Focus search filter bar |
 | `F7` / `ArrowDown` | Next difference (in Comparer view) |
 | `Shift+F7` / `ArrowUp` | Previous difference (in Comparer view) |
 | `ArrowUp` / `ArrowDown` | Navigate request history rows |
-| `Right Click` (Row) | Open custom context menu |
-| `Escape` | Close active modal, dropdown, or context menu |
+| `Right Click` (Row) | Open context menu |
+| `Escape` | Close active modal, export menu, or context menu |
 
 ---
 
-## 📦 How to Install & Run
+## 📦 Installation & Usage
 
-1. Open Google Chrome (or Brave / Edge) and navigate to `chrome://extensions/`.
-2. Toggle on **Developer mode** in the top-right corner.
-3. Click **Load unpacked** in the top-left corner.
-4. Select the directory: `c:\Users\sanchit0160\Documents\extenstions\burp-lite`.
-5. Click the **Sanchit Interceptor** icon in the browser toolbar and click **Open Sanchit Interceptor**.
-6. Click **Attach** to attach the debugger to any active tab, or click **Load File** to inspect pre-recorded `.sanchit`, `.burp`, or `.har` captures.
+### Load Unpacked in Chrome / Brave / Edge
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/sanchit0160/sanchit-interceptor.git
+   cd sanchit-interceptor
+   ```
+2. Open your Chromium browser and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the cloned `sanchit-interceptor` directory.
+5. Pin and click the **Sanchit Interceptor** toolbar icon, then click **Open Sanchit Interceptor**.
+6. Click **Attach** to begin capturing traffic on the active tab, or click **Load File** (`Ctrl+O`) and drop a sample file from [`samples/`](samples/).
 
 ---
 
-## 🧪 Automated Test Suite
+## 🔐 Extension Permissions
 
-Verify all core engines with Node.js:
-```bash
-node test/run-tests.js
+Sanchit Interceptor requests the following Manifest V3 permissions strictly for local in-browser inspection and testing:
+
+| Permission | Purpose |
+| :--- | :--- |
+| `debugger` | Attaches via Chrome DevTools Protocol (`Network`, `Page`, `Fetch`) to inspect traffic, WebSockets, and pause/modify requests. |
+| `storage` & `unlimitedStorage` | Stores preferences and large HTTP captures locally in browser storage/IndexedDB. |
+| `tabs` | Identifies the active tab to attach to and opens or focuses the workbench tab (`log.html`). |
+| `downloads` | Declared for extension export workflows. |
+| `alarms` | Keeps the background service worker responsive during long sessions. |
+| `<all_urls>` | Enables the Repeater service worker to issue test HTTP requests across origins. |
+
+---
+
+## 📁 Project Structure
+
+```text
+.
+├── manifest.json            # Chrome Extension Manifest V3 configuration
+├── background.js            # CDP service worker (capture, Fetch intercept, Repeater)
+├── db.js                    # IndexedDB persistence layer
+├── popup.html / .js / .css  # Extension toolbar popup
+├── options.html / .js       # Extension options page
+├── log.html / .js / .css    # Main workbench UI and controller
+├── core/
+│   ├── http-parser.js       # Raw HTTP request/response parser and formatter
+│   ├── sanchit-format.js    # .sanchit project container serializer/parser
+│   ├── burp-xml-parser.js   # Burp Suite XML (.burp) parser/exporter
+│   ├── har-parser.js        # HAR 1.2 parser/exporter
+│   ├── crypto-utils.js      # Encoders, decoders, hashes, JWT & format detection
+│   └── diff-engine.js       # LCS line, word, and byte/hex diff engine
+├── icons/                   # Extension icons (16, 48, 128 px)
+├── samples/                 # Sample .sanchit and .burp fixtures
+└── test/
+    ├── run-tests.js         # Core unit tests
+    └── validate-extension.js # Manifest, syntax, sample, and hygiene checks
 ```
-The test suite validates:
-- HTTP request/response parsing and raw formatting
-- `.sanchit` project container serialization and checksum verification
-- Burp Suite XML (`.burp`) bidirectional parsing and Base64 preservation
-- HAR 1.2 import/export
-- Cryptographic hash engines (MD5, SHA-1/256/512) and JWT claims inspector
-- Advanced LCS Diff Engine (word diff, line diff, byte diff, whitespace/case handling)
 
 ---
 
-## 📄 Author & Copyright
+## 🧪 Running Tests & Validation
 
-**Sanchit Interceptor**
-Created & Maintained by **Sanchit**.
+Requires Node.js `>=18` (zero external npm dependencies):
 
-Copyright &copy; 2026 Sanchit. All rights reserved.
+```bash
+# Run core unit tests
+npm test
+# or: node test/run-tests.js
 
-Distributed under the [MIT License](LICENSE).
+# Run extension manifest, syntax, sample, and hygiene validation
+npm run validate
+
+# Run both validation and unit tests
+npm run check
+```
+
+---
+
+## ⚠️ Responsible Use
+
+This tool is intended exclusively for **authorized security testing, debugging, and educational research**. Only intercept, replay, or test web applications that you own or have explicit permission to assess. See [SECURITY.md](SECURITY.md) for vulnerability reporting and security guidelines.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+
+---
+
+## 📄 Author & License
+
+**Sanchit Interceptor** — Created & maintained by **Sanchit**.
+
+Copyright &copy; 2026 Sanchit. Distributed under the [MIT License](LICENSE).

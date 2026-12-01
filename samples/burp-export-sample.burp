@@ -12,9 +12,9 @@
     <extension>null</extension>
     <request base64="true">UE9TVCAvYXBpL3YyL2F1dGgvbG9naW4gSFRUUC8xLjENCkhvc3Q6IGFwaS52dWxuZXJhYmxlLWFwcC5vcmcNCkNvbnRlbnQtVHlwZTogYXBwbGljYXRpb24vanNvbg0KVXNlci1BZ2VudDogQnVycExpdGUgVWx0aW1hdGUvMi4wDQoNCnsidXNlcm5hbWUiOiJhZG1pbiIsInBhc3N3b3JkIjoicGFzc3dvcmQxMjMifQ==</request>
     <status>200</status>
-    <responselength>185</responselength>
+    <responselength>167</responselength>
     <mimetype>JSON</mimetype>
-    <response base64="true">SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCkNvbnRlbnQtTGVuZ3RoOiAxODUNCg0KeyJzdWNjZXNzIjp0cnVlLCJ1c2VySWQiOjQyLCJyb2xlIjoiYWRtaW4iLCJ0b2tlbiI6ImV5SmhiR2NpT2lKSVV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUoxY21sbVpTSTZJbUZrYldsdUlpd2lhV0YwT2pFM09USXhNalEwTlRZZmR1bW15LnNpZyJ9</response>
+    <response base64="true">SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCkNvbnRlbnQtTGVuZ3RoOiAxNjcNCg0KeyJzdWNjZXNzIjp0cnVlLCJ1c2VySWQiOjQyLCJyb2xlIjoiYWRtaW4iLCJ0b2tlbiI6ImV5SmhiR2NpT2lKSVV6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUoxYzJWeVNVUWlPalF5TENKeWIyeGxJam9pWVdSdGFXNGlMQ0pwWVhRaU9qRTNPVEl4TWpRMU1EQjkuZHVtbXlfU2lnbmF0dXJlIn0=</response>
     <comment>Captured Login Vector with Admin Role</comment>
   </item>
   <item>
@@ -26,7 +26,7 @@
     <method>GET</method>
     <path>/api/v2/users/profile</path>
     <extension>null</extension>
-    <request base64="true">R0VUIC9hcGkvdjIvdXNlcnMvcHJvZmlsZT9pZD00MiBIVFRQLzEuMQ0K SG9zdDogYXBpLnZ1bG5lcmFibGUtYXBwLm9yZw0KIEF1dGhvcml6YXRpb246IEJlYXJlciB0b2tlbl80Mg0KDQo=</request>
+    <request base64="true">R0VUIC9hcGkvdjIvdXNlcnMvcHJvZmlsZT9pZD00MiBIVFRQLzEuMQ0KSG9zdDogYXBpLnZ1bG5lcmFibGUtYXBwLm9yZw0KQXV0aG9yaXphdGlvbjogQmVhcmVyIHRva2VuXzQyDQoNCg==</request>
     <status>200</status>
     <responselength>142</responselength>
     <mimetype>JSON</mimetype>
