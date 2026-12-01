@@ -99,7 +99,13 @@ Two sanitized sample fixtures are included in [`samples/`](samples/) so you can 
 
 ## 📦 Installation & Usage
 
-### Load Unpacked in Chrome / Brave / Edge
+### Option 1: Install from GitHub Releases (Recommended)
+1. Download the latest `sanchit-interceptor-v*.zip` from [GitHub Releases](https://github.com/sanchit0160/sanchit-interceptor/releases) and extract it to a folder.
+2. Open your Chromium browser (Chrome, Brave, or Edge) and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the extracted folder.
+
+### Option 2: Load Directly from Source
 1. Clone this repository:
    ```bash
    git clone https://github.com/sanchit0160/sanchit-interceptor.git
@@ -107,9 +113,11 @@ Two sanitized sample fixtures are included in [`samples/`](samples/) so you can 
    ```
 2. Open your Chromium browser and navigate to `chrome://extensions/`.
 3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the cloned `sanchit-interceptor` directory.
-5. Pin and click the **Sanchit Interceptor** toolbar icon, then click **Open Sanchit Interceptor**.
-6. Click **Attach** to begin capturing traffic on the active tab, or click **Load File** (`Ctrl+O`) and drop a sample file from [`samples/`](samples/).
+4. Click **Load unpacked** and select the cloned `sanchit-interceptor` directory (or run `npm run package` first to stage a minimal build in `dist/unpacked/`).
+
+### Getting Started
+1. Pin and click the **Sanchit Interceptor** toolbar icon, then click **Open Sanchit Interceptor**.
+2. Click **Attach** to begin capturing traffic on the active tab, or click **Load File** (`Ctrl+O`) and drop a sample file from [`samples/`](samples/).
 
 ---
 
@@ -147,6 +155,8 @@ Sanchit Interceptor requests the following Manifest V3 permissions strictly for 
 │   └── diff-engine.js       # LCS line, word, and byte/hex diff engine
 ├── icons/                   # Extension icons (16, 48, 128 px)
 ├── samples/                 # Sample .sanchit and .burp fixtures
+├── scripts/
+│   └── package-extension.mjs # Packages runtime extension into dist/
 └── test/
     ├── run-tests.js         # Core unit tests
     └── validate-extension.js # Manifest, syntax, sample, and hygiene checks
